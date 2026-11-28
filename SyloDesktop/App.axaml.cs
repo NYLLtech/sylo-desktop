@@ -4,11 +4,15 @@ using Avalonia.Markup.Xaml;
 using SyloDesktop.ViewModels;
 using SyloDesktop.Views;
 using SyloDesktop.Services;
+using System.Threading.Tasks;
+using System;
 
 namespace SyloDesktop;
 
 public partial class App : Application
 {
+    static readonly TimeSpan ShutdownTimeout = TimeSpan.FromSeconds(5);
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -26,7 +30,15 @@ public partial class App : Application
             };
 
             desktop.Startup += async (_, _) => await sylo.Initialize();
-            desktop.Exit += async (_, _) => await sylo.Shutdown();
+            desktop.Exit += (_, _) =>
+            {
+                try
+                {
+                    Task.Run(() => sylo.DisposeAsync().AsTask())
+                        .Wait(ShutdownTimeout);
+                }
+                catch {}
+            };
         }
 
         base.OnFrameworkInitializationCompleted();

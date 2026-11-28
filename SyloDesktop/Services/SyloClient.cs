@@ -5,10 +5,11 @@ using System.Threading.Tasks;
 
 namespace SyloDesktop.Services;
 
-public class SyloClient
+public sealed class SyloClient : IAsyncDisposable
 {
-    SyloProcessService server;
-    TaskCompletionSource<bool> ready = new();
+    private readonly SyloProcessService _server;
+    private readonly TaskCompletionSource<bool> _ready = new();
+    private int _isShutdown;
 
     public SyloClient()
     {
@@ -19,22 +20,42 @@ public class SyloClient
             RequestTimeout = null,
         };
 
-        server = new SyloProcessService(options);
+        _server = new SyloProcessService(options);
     }
 
     public async Task Initialize()
     {
-        await server.StartAsync();
-        await server.InvokeAsync("initialize", new object?[] {});
+        try
+        {    
+            await _server.StartAsync().ConfigureAwait(false);
+            await _server.InvokeAsync("initialize").ConfigureAwait(false);
 
-        ready.SetResult(true);
+            _ready.SetResult(true);
+        }
+        catch (Exception exception)
+        {
+            _ready.SetException(exception);
+
+            throw;
+        }
     }
 
-    public async Task Shutdown()
+    public async ValueTask DisposeAsync()
     {
-        await server.InvokeAsync("shutdown", new object?[] {});
-        await server.InvokeAsync("exit", new object?[] {});
-        await server.DisposeAsync();
+        if (Interlocked.Exchange(ref _isShutdown, 1) == 1) return;
+
+        _isShutdown = 1;
+
+        try
+        {
+            await _server.InvokeAsync("shutdown").ConfigureAwait(false);
+            await _server.NotifyAsync("exit").ConfigureAwait(false);
+        }
+        catch {}
+        finally
+        {
+            await _server.DisposeAsync().ConfigureAwait(false);
+        }
     }
 
     public async Task<T> Invoke<T>(
@@ -42,13 +63,12 @@ public class SyloClient
         IReadOnlyList<object?>? arguments = null,
         CancellationToken cancellationToken = default)
     {
-        await ready.Task;
+        ObjectDisposedException.ThrowIf(_isShutdown == 1, this);
 
-        return await server.InvokeAsync<T>(method, arguments, cancellationToken);
+        await _ready.Task;
+
+        return await _server.InvokeAsync<T>(method, arguments, cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task<string> Ping()
-    {
-        return await Invoke<string>("ping");
-    }
+    public Task<string> Ping() => Invoke<string>("ping");
 }

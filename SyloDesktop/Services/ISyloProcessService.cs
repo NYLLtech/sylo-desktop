@@ -45,7 +45,7 @@ public interface ISyloProcessService : IAsyncDisposable
     /// </summary>
     Task InvokeAsync(
         string method,
-        IReadOnlyList<object?>? arguments = null,
+        object? arguments = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -53,7 +53,7 @@ public interface ISyloProcessService : IAsyncDisposable
     /// </summary>
     Task<TResult> InvokeAsync<TResult>(
         string method,
-        IReadOnlyList<object?>? arguments = null,
+        object? arguments = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>

@@ -151,15 +151,15 @@ public sealed class SyloProcessService : ISyloProcessService
 
     public Task InvokeAsync(
         string method,
-        IReadOnlyList<object?>? arguments = null,
+        object? arguments = null,
         CancellationToken cancellationToken = default)
-        => GetRpc().InvokeWithCancellationAsync(method, arguments, cancellationToken);
+        => GetRpc().InvokeWithParameterObjectAsync(method, arguments, cancellationToken);
 
     public Task<TResult> InvokeAsync<TResult>(
         string method,
-        IReadOnlyList<object?>? arguments = null,
+        object? arguments = null,
         CancellationToken cancellationToken = default)
-        => GetRpc().InvokeWithCancellationAsync<TResult>(method, arguments, cancellationToken);
+        => GetRpc().InvokeWithParameterObjectAsync<TResult>(method, arguments, cancellationToken);
 
     public async Task NotifyAsync(
         string method,

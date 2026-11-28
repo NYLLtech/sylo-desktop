@@ -7,9 +7,9 @@ namespace SyloDesktop.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    private ISyloProcessService sylo;
+    private SyloClient sylo;
 
-    public MainViewModel(ISyloProcessService sylo)
+    public MainViewModel(SyloClient sylo)
     {
         this.sylo = sylo;
     }
@@ -23,11 +23,7 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     public async Task PingServerAsync()
     {
-        Task.Run(async () => {
-            await sylo.InvokeAsync("initialize", new object?[] {});
-        }).GetAwaiter().GetResult();
-
-        string response = await sylo.InvokeAsync<string>("ping", new object?[] {});
+        string response = await sylo.Ping();
         PingResult = $"Server responded: {response}";
     }
 }

@@ -27,13 +27,5 @@ public partial class MainViewModel : ViewModelBase
     {
         string response = await sylo.Ping();
         PingResult = $"Server responded: {response}";
-
-        await Task.Delay(1000);
-
-        WorkspaceOpenResult workspace = await sylo.OpenWorkspace("/Users/kniumm/Programming/sylo-desktop");
-
-        PingResult = $"Opened: {workspace.root} with ID {workspace.workspaceId} (version {workspace.version})";
-
-        await sylo.CloseWorkspace(workspace.workspaceId);
     }
 }

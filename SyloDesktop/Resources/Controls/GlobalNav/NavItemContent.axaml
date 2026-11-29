@@ -1,0 +1,22 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SyloDesktop">
+
+    <ControlTheme
+        x:Key="{x:Type local:Controls.GlobalNav.NavItem}"
+        TargetType="local:Controls.GlobalNav.NavItem">
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Spacing="8" Orientation="Horizontal" VerticalAlignment="Center">
+                    <PathIcon Data="{TemplateBinding Icon}"
+                        Width="16"
+                        Height="16"/>
+
+                    <TextBlock Text="{TemplateBinding Label}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

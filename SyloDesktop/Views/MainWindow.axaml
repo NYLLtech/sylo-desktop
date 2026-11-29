@@ -3,7 +3,7 @@
         xmlns:vm="using:SyloDesktop.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:workspacenav="using:SyloDesktop.Controls.WorkspaceNav"
+        xmlns:GlobalNav="using:SyloDesktop.Controls.GlobalNav"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="SyloDesktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -22,25 +22,19 @@
 
         <SplitView.Pane>
             <ListBox
-                ItemContainerTheme="{StaticResource NavigationMenuItemTheme}"
+                ItemContainerTheme="{StaticResource Controls.GlobalNav.NavItemTheme}"
                 Background="Transparent"
                 Margin="8"
             >
                 <ListBoxItem>
-                    <StackPanel Spacing="8" Orientation="Horizontal" VerticalAlignment="Center">
-                        <PathIcon Data="{StaticResource Icon.Inbox}"
-                            Width="16"
-                            Height="16"/>
-
-                        <TextBlock VerticalAlignment="Center">
-                            Inbox
-                        </TextBlock>
-                    </StackPanel>
+                    <GlobalNav:NavItem Label="Inbox" Icon="{StaticResource Icons.Inbox}"/>
                 </ListBoxItem>
                 <ListBoxItem>
-                    <workspacenav:NavItem Label="Documents" Icon="{StaticResource Icon.Inbox}"/>
+                    <GlobalNav:NavItem Label="Documents" Icon="{StaticResource Icons.Inbox}"/>
                 </ListBoxItem>
-                <ListBoxItem Content="Images"/>
+                <ListBoxItem>
+                    <GlobalNav:NavItem Label="Images" Icon="{StaticResource Icons.Inbox}"/>
+                </ListBoxItem>
             </ListBox>
         </SplitView.Pane>
 

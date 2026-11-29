@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 
-namespace SyloDesktop.Controls.WorkspaceNav;
+namespace SyloDesktop.Controls.GlobalNav;
 
 public class NavItem : TemplatedControl
 {

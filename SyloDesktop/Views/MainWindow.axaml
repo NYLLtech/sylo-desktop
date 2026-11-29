@@ -30,10 +30,10 @@
                     <GlobalNav:NavItem Label="Inbox" Icon="{StaticResource Icons.Inbox}"/>
                 </ListBoxItem>
                 <ListBoxItem>
-                    <GlobalNav:NavItem Label="Documents" Icon="{StaticResource Icons.Inbox}"/>
+                    <GlobalNav:NavItem Label="Documents" Icon="{StaticResource Icons.Archive}"/>
                 </ListBoxItem>
                 <ListBoxItem>
-                    <GlobalNav:NavItem Label="Images" Icon="{StaticResource Icons.Inbox}"/>
+                    <GlobalNav:NavItem Label="Images" Icon="{StaticResource Icons.Archive}"/>
                 </ListBoxItem>
             </ListBox>
         </SplitView.Pane>

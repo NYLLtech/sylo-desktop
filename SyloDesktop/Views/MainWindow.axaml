@@ -3,6 +3,7 @@
         xmlns:vm="using:SyloDesktop.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:workspacenav="using:SyloDesktop.Controls.WorkspaceNav"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="SyloDesktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -15,26 +16,54 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <StackPanel
-        Orientation="Vertical"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-    >
-        <TextBox
-            Text="{Binding Greeting}"
+    <SplitView
+        IsPaneOpen="True"
+        DisplayMode="Inline">
+
+        <SplitView.Pane>
+            <ListBox
+                ItemContainerTheme="{StaticResource NavigationMenuItemTheme}"
+                Background="Transparent"
+                Margin="8"
+            >
+                <ListBoxItem>
+                    <StackPanel Spacing="8" Orientation="Horizontal" VerticalAlignment="Center">
+                        <PathIcon Data="{StaticResource Icon.Inbox}"
+                            Width="16"
+                            Height="16"/>
+
+                        <TextBlock VerticalAlignment="Center">
+                            Inbox
+                        </TextBlock>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem>
+                    <workspacenav:NavItem Label="Documents" Icon="{StaticResource Icon.Inbox}"/>
+                </ListBoxItem>
+                <ListBoxItem Content="Images"/>
+            </ListBox>
+        </SplitView.Pane>
+
+        <StackPanel
+            Orientation="Vertical"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-        />
-    
-        <Button
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Command="{Binding PingServerCommand}"
         >
-            Ping Sylo
-        </Button>
+            <TextBox
+                Text="{Binding Greeting}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+            />
+        
+            <Button
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Command="{Binding PingServerCommand}"
+            >
+                Ping Sylo
+            </Button>
 
-        <Label Content="{Binding PingResult}"></Label>
-    </StackPanel>
-
+            <Label Content="{Binding PingResult}"></Label>
+        </StackPanel>
+    </SplitView>
 </Window>

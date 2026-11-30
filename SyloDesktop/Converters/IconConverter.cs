@@ -8,6 +8,7 @@ namespace SyloDesktop.Converters;
 
 public enum Icon
 {
+    None,
     Mailbox,
     Archive,
     Gear,
@@ -21,11 +22,11 @@ public class IconConverter : IValueConverter
         object? parameter,
         CultureInfo culture)
     {
-        if (value is null || value.GetType() == typeof(Icon)) {
+        if (value is null || value.GetType() != typeof(Icon)) {
             return null;
         }
 
-        return Application.Current!.FindResource(value.ToString());
+        return Application.Current!.FindResource($"Icons.{value}");
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

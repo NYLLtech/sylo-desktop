@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Media;
+using SyloDesktop.Converters;
 using SyloDesktop.Models;
 
 namespace SyloDesktop.ViewModels;
@@ -8,28 +9,28 @@ namespace SyloDesktop.ViewModels;
 public interface IGlobalNavigationItem
 {
     public string Name { get; }
-    public string IconKey { get; }
+    public Icon Icon { get; }
 };
 
 public class InboxGlobalNavigationItem : IGlobalNavigationItem
 {
     public string Name => "Inbox";
 
-    public string IconKey => "Icons.Mailbox";
+    public Icon Icon => Icon.Mailbox;
 }
 
 public class SettingsGlobalNavigationItem : IGlobalNavigationItem
 {
     public string Name => "Settings";
 
-    public string IconKey => "Icons.Gear";
+    public Icon Icon => Icon.Gear;
 }
 
 public class GlobalNavigationSeparator : IGlobalNavigationItem
 {
     public string Name => string.Empty;
 
-    public string IconKey => string.Empty;
+    public Icon Icon => Icon.None;
 }
 
 public class WorkspaceGlobalNavigationItem : IGlobalNavigationItem
@@ -38,7 +39,7 @@ public class WorkspaceGlobalNavigationItem : IGlobalNavigationItem
 
     public string Name => Workspace.Name;
 
-    public string IconKey => "Icons.Archive";
+    public Icon Icon => Icon.Archive;
 }
 
 public class GlobalNavigationItems : ObservableCollection<IGlobalNavigationItem>

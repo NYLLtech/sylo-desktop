@@ -34,7 +34,7 @@
                     </DataTemplate>
 
                     <DataTemplate DataType="{x:Type vm:IGlobalNavigationItem}">
-                        <GlobalNav:NavItem Label="{Binding Name}" Icon="{Binding IconKey, Converter={StaticResource IconConverter}}"/>
+                        <GlobalNav:NavItem Label="{Binding Name}" Icon="{Binding Icon, Converter={StaticResource IconConverter}}"/>
                     </DataTemplate>
                 </GlobalNav:Nav.DataTemplates>
             </GlobalNav:Nav>

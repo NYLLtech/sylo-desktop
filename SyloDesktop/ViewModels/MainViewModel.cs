@@ -13,11 +13,7 @@ namespace SyloDesktop.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
     private SyloClient sylo;
-    public ObservableCollection<IGlobalNavigationItem> GlobalNavItems { get; } = [
-        new InboxGlobalNavigationItem {},
-        new WorkspaceGlobalNavigationItem { Workspace = new Workspace { Id=0, Name="Documents", Root="~/Documents" } },
-        new WorkspaceGlobalNavigationItem { Workspace = new Workspace { Id=1, Name="Images", Root="~/Images" } },
-    ];
+    public GlobalNavigationItems GlobalNavItems { get; } = new();
 
     public MainViewModel(SyloClient sylo)
     {
@@ -38,21 +34,41 @@ public partial class MainViewModel : ViewModelBase
     {
         string response = await sylo.Ping();
         PingResult = $"Server responded: {response}";
+
+        Workspace documents = new() { Id=0, Name="Documents", Root="~/Documents" };
+        Workspace images = new() { Id=1, Name="Images", Root="~/Images" };
+
+        GlobalNavItems.AddWorkspace(documents);
+        GlobalNavItems.AddWorkspace(images);
     }
 
     partial void OnSelectedGlobalNavItemChanged(IGlobalNavigationItem? value)
     {
         if (value is null) return;
 
-        if (value.GetType() == typeof(InboxGlobalNavigationItem)) {
-            Console.WriteLine("Inbox selected!");
-        }
-
-        if (value.GetType() == typeof(WorkspaceGlobalNavigationItem))
+        switch (value)
         {
-            Workspace workspace = ((WorkspaceGlobalNavigationItem) value).Workspace;
+            case InboxGlobalNavigationItem:
+                {
+                    Console.WriteLine("Inbox selected!");
 
-            Console.WriteLine($"{workspace.Id.ToString()} {workspace.Name} {workspace.Root}");
+                    break;
+                }
+            case WorkspaceGlobalNavigationItem:
+                {
+                    Workspace workspace = ((WorkspaceGlobalNavigationItem) value).Workspace;
+
+                    Console.WriteLine($"{workspace.Id.ToString()} {workspace.Name} {workspace.Root}");
+
+                    break;
+                }
+            case SettingsGlobalNavigationItem:
+                {
+                    Console.WriteLine("Settings selected!");
+
+                    break;
+                }
+            default: break;
         }
     }
 }

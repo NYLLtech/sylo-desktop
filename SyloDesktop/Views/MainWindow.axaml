@@ -4,7 +4,6 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:GlobalNav="using:SyloDesktop.Controls.GlobalNav"
-        xmlns:ViewModels="using:SyloDesktop.ViewModels"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="SyloDesktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -22,28 +21,23 @@
         DisplayMode="Inline">
 
         <SplitView.Pane>
-            <ListBox
+            <GlobalNav:Nav
                 ItemsSource="{Binding GlobalNavItems}"
                 ItemContainerTheme="{StaticResource Controls.GlobalNav.NavItemTheme}"
                 Background="Transparent"
                 Margin="8"
                 SelectedItem="{Binding SelectedGlobalNavItem, Mode=TwoWay}"
             >
-                <ListBox.ItemTemplate>
-                    <DataTemplate DataType="{x:Type ViewModels:IGlobalNavigationItem}">
+                <GlobalNav:Nav.DataTemplates>
+                    <DataTemplate DataType="{x:Type vm:GlobalNavigationSeparator}">
+                        <Separator/>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:IGlobalNavigationItem}">
                         <GlobalNav:NavItem Label="{Binding Name}" Icon="{Binding IconKey, Converter={StaticResource IconConverter}}"/>
                     </DataTemplate>
-                </ListBox.ItemTemplate>
-                <!-- <ListBoxItem>
-                    <GlobalNav:NavItem Label="Inbox" Icon="{StaticResource Icons.Mailbox}"/>
-                </ListBoxItem>
-                <ListBoxItem>
-                    <GlobalNav:NavItem Label="Documents" Icon="{StaticResource Icons.Archive}"/>
-                </ListBoxItem>
-                <ListBoxItem>
-                    <GlobalNav:NavItem Label="Images" Icon="{StaticResource Icons.Archive}"/>
-                </ListBoxItem> -->
-            </ListBox>
+                </GlobalNav:Nav.DataTemplates>
+            </GlobalNav:Nav>
         </SplitView.Pane>
 
         <StackPanel

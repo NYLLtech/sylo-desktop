@@ -3,13 +3,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Threading.Tasks;
-using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SyloDesktop.Models;
 using SyloDesktop.Services;
 using SyloDesktop.Services.SyloProtocol;
-using SyloDesktop.Views;
 
 namespace SyloDesktop.ViewModels;
 
@@ -22,19 +20,22 @@ public enum Page
 
 public partial class MainViewModel : ViewModelBase
 {
-    private SyloClient sylo;
+    public SyloClient sylo;
     public GlobalNavigationItems GlobalNavItems { get; } = new();
 
-    public Dictionary<Page, UserControl> Pages = new() {
-        [Page.Inbox] = new InboxPage(),
-        [Page.Settings] = new SettingsPage(),
-        [Page.Workspace] = new WorkspacePage(),
-    };
+    public Dictionary<Page, ViewModelBase> Pages;
 
     public MainViewModel(SyloClient sylo)
     {
         this.sylo = sylo;
 
+        Pages = new() {
+            [Page.Inbox] = new InboxViewModel(this),
+            [Page.Settings] = new SettingsViewModel(),
+            [Page.Workspace] = new WorkspaceViewModel(),
+        };
+
+        SelectedGlobalNavItem = GlobalNavItems[0];
         CurrentPage = Pages[Page.Inbox];
     }
 
@@ -42,26 +43,7 @@ public partial class MainViewModel : ViewModelBase
     public partial IGlobalNavigationItem? SelectedGlobalNavItem { get; set; }
 
     [ObservableProperty]
-    public partial UserControl CurrentPage { get; set; }
-
-    [ObservableProperty]
-    public partial string Greeting { get; set; } = "Welcome to Avalonia!";
-
-    [ObservableProperty]
-    public partial string PingResult { get; set; } = string.Empty;
-
-    [RelayCommand]
-    public async Task PingServerAsync()
-    {
-        string response = await sylo.Ping();
-        PingResult = $"Server responded: {response}";
-
-        Workspace documents = new() { Id=0, Name="Documents", Root="~/Documents" };
-        Workspace images = new() { Id=1, Name="Images", Root="~/Images" };
-
-        GlobalNavItems.AddWorkspace(documents);
-        GlobalNavItems.AddWorkspace(images);
-    }
+    public partial object CurrentPage { get; set; }
 
     partial void OnSelectedGlobalNavItemChanged(IGlobalNavigationItem? value)
     {

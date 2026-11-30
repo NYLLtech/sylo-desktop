@@ -2,7 +2,7 @@
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:vm="using:SyloDesktop.ViewModels"
             x:Class="SyloDesktop.Views.SettingsPage"
-            x:DataType="vm:MainViewModel">
+            x:DataType="vm:SettingsViewModel">
 
     <StackPanel
         Orientation="Vertical"

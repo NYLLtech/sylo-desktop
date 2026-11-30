@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:SyloDesktop.ViewModels"
+        xmlns:views="using:SyloDesktop.Views"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:GlobalNav="using:SyloDesktop.Controls.GlobalNav"
@@ -40,5 +41,19 @@
                 </GlobalNav:Nav.DataTemplates>
             </GlobalNav:Nav>
         </SplitView.Pane>
+
+        <SplitView.DataTemplates>
+            <DataTemplate DataType="{x:Type vm:InboxViewModel}">
+                <views:InboxPage/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsPage/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:WorkspaceViewModel}">
+                <views:WorkspacePage/>
+            </DataTemplate>
+        </SplitView.DataTemplates>
     </SplitView>
 </Window>

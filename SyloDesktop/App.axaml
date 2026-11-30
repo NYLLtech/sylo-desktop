@@ -13,6 +13,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <MergeResourceInclude Source="/Resources/Icons.axaml"/>
+                <MergeResourceInclude Source="/Resources/Converters.axaml"/>
                 <MergeResourceInclude Source="/Resources/Controls/GlobalNav/NavItemTheme.axaml"/>
                 <MergeResourceInclude Source="/Resources/Controls/GlobalNav/NavItemContent.axaml"/>
             </ResourceDictionary.MergedDictionaries>

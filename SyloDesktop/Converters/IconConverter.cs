@@ -10,6 +10,7 @@ public enum Icon
 {
     Mailbox,
     Archive,
+    Gear,
 }
 
 public class IconConverter : IValueConverter

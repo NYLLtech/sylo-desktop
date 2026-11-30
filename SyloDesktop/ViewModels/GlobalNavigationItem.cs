@@ -22,7 +22,7 @@ public class SettingsGlobalNavigationItem : IGlobalNavigationItem
 {
     public string Name => "Settings";
 
-    public string IconKey => string.Empty;
+    public string IconKey => "Icons.Gear";
 }
 
 public class GlobalNavigationSeparator : IGlobalNavigationItem

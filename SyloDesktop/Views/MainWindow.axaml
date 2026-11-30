@@ -18,7 +18,8 @@
 
     <SplitView
         IsPaneOpen="True"
-        DisplayMode="Inline">
+        DisplayMode="Inline"
+        Content="{Binding CurrentPage}">
 
         <SplitView.Pane>
             <GlobalNav:Nav
@@ -39,27 +40,5 @@
                 </GlobalNav:Nav.DataTemplates>
             </GlobalNav:Nav>
         </SplitView.Pane>
-
-        <StackPanel
-            Orientation="Vertical"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-        >
-            <TextBox
-                Text="{Binding Greeting}"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-            />
-        
-            <Button
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Command="{Binding PingServerCommand}"
-            >
-                Ping Sylo
-            </Button>
-
-            <Label Content="{Binding PingResult}"></Label>
-        </StackPanel>
     </SplitView>
 </Window>

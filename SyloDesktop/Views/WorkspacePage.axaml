@@ -1,16 +1,61 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-            xmlns:vm="using:SyloDesktop.ViewModels"
-            x:Class="SyloDesktop.Views.WorkspacePage"
-            x:DataType="vm:WorkspaceViewModel">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SyloDesktop.ViewModels"
+             x:Class="SyloDesktop.Views.WorkspacePage"
+             x:DataType="vm:WorkspaceViewModel">
 
-    <StackPanel
-        Orientation="Vertical"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.name">
+            <Setter Property="FontSize" Value="48" />
+        </Style>
 
-        <TextBlock>
-            Workspace
-        </TextBlock>
+        <Style Selector="TextBlock.status">
+            <Setter Property="FontSize" Value="24" />
+        </Style>
+
+        <Style Selector="ContentPage">
+            <Setter Property="Margin" Value="8" />
+        </Style>
+    </UserControl.Styles>
+
+    <StackPanel>
+        <TabbedPage>
+            <ContentPage Header="Overview">
+                <StackPanel Spacing="8">
+                    <TextBlock Grid.Row="0" Classes="name" Text="{Binding CurrentWorkspace.Name}" />
+                    <TextBlock Grid.Row="1" Classes="status" Text="{Binding CurrentWorkspace.Status}" />
+
+                    <Grid Grid.Row="2" ColumnDefinitions="40*,60*" Width="1000" HorizontalAlignment="Left">
+                        <Grid ColumnDefinitions="65*,20*,15*"
+                              ColumnSpacing="2"
+                              Height="8">
+
+                            <Border Grid.Column="0"
+                                    Background="{DynamicResource IndexedColor}"
+                                    CornerRadius="4"/>
+
+                            <Border Grid.Column="1"
+                                    Background="{DynamicResource PendingColor}"
+                                    CornerRadius="4"/>
+
+                            <Border Grid.Column="2"
+                                    Background="{DynamicResource IgnoredColor}"
+                                    CornerRadius="4"/>
+                        </Grid>
+                    </Grid>
+
+                    <StackPanel Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentWorkspace.Id}" />
+                        <TextBlock Text="{Binding CurrentWorkspace.Root}" />
+                    </StackPanel>
+                </StackPanel>
+            </ContentPage>
+            <ContentPage Header="Rules">
+                <TextBlock Text="Rules" Margin="16" />
+            </ContentPage>
+            <ContentPage Header="History">
+                <TextBlock Text="History" Margin="16" />
+            </ContentPage>
+        </TabbedPage>
     </StackPanel>
 </UserControl>

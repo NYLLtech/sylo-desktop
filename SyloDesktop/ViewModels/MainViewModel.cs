@@ -29,7 +29,8 @@ public partial class MainViewModel : ViewModelBase
     {
         this.sylo = sylo;
 
-        Pages = new() {
+        Pages = new()
+        {
             [Page.Inbox] = new InboxViewModel(this),
             [Page.Settings] = new SettingsViewModel(),
             [Page.Workspace] = new WorkspaceViewModel(),
@@ -57,12 +58,14 @@ public partial class MainViewModel : ViewModelBase
             _ => throw new UnreachableException(),
         };
 
-        if (selectedPage == Page.Workspace) {
-            Workspace workspace = ((WorkspaceGlobalNavigationItem) value).Workspace;
-
-            Console.WriteLine($"{workspace.Id} {workspace.Name} {workspace.Root}");
-        }
-
         CurrentPage = Pages[selectedPage];
+
+        if (value is WorkspaceGlobalNavigationItem workspaceNavItem)
+        {
+            WorkspaceViewModel workspaceViewModel = (WorkspaceViewModel)CurrentPage;
+            Workspace workspace = workspaceNavItem.Workspace;
+
+            workspaceViewModel.CurrentWorkspace = workspace;
+        }
     }
 }

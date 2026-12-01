@@ -26,8 +26,8 @@ public partial class InboxViewModel : ViewModelBase
         string response = await _mainViewModel.sylo.Ping();
         PingResult = $"Server responded: {response}";
 
-        Workspace documents = new() { Id=0, Name="Documents", Root="~/Documents" };
-        Workspace images = new() { Id=1, Name="Images", Root="~/Images" };
+        Workspace documents = new() { Id=0, Name="Documents", Root="~/Documents", Status= "Your workspace is in good shape." };
+        Workspace images = new() { Id=1, Name="Images", Root="~/Images", Status= "Some files are waiting to be classified." };
 
         _mainViewModel.GlobalNavItems.AddWorkspace(documents);
         _mainViewModel.GlobalNavItems.AddWorkspace(images);

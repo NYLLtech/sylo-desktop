@@ -26,6 +26,13 @@ public class SettingsGlobalNavigationItem : IGlobalNavigationItem
     public Icon Icon => Icon.Gear;
 }
 
+public class OpenGlobalNavigationItem : IGlobalNavigationItem
+{
+    public string Name => "Open";
+
+    public Icon Icon => Icon.FolderOpen;
+}
+
 public class GlobalNavigationSeparator : IGlobalNavigationItem
 {
     public string Name => string.Empty;
@@ -47,6 +54,7 @@ public class GlobalNavigationItems : ObservableCollection<IGlobalNavigationItem>
     public GlobalNavigationItems() {
         Add(new InboxGlobalNavigationItem {});
         Add(new SettingsGlobalNavigationItem {});
+        Add(new OpenGlobalNavigationItem {});
         Add(new GlobalNavigationSeparator {});
     }
 

@@ -24,12 +24,12 @@
 
         <SplitView.Pane>
             <GlobalNav:Nav
+                x:Name="GlobalNav"
                 ItemsSource="{Binding GlobalNavItems}"
                 ItemContainerTheme="{StaticResource Controls.GlobalNav.NavItemTheme}"
                 Background="Transparent"
                 Margin="8"
-                SelectedItem="{Binding SelectedGlobalNavItem, Mode=TwoWay}"
-            >
+                SelectedItem="{Binding SelectedGlobalNavItem, Mode=TwoWay}">
                 <GlobalNav:Nav.DataTemplates>
                     <DataTemplate DataType="{x:Type vm:GlobalNavigationSeparator}">
                         <Separator/>

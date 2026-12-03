@@ -22,7 +22,7 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            SyloClient sylo = new SyloClient();
+            Sylo sylo = new();
 
             desktop.MainWindow = new MainWindow
             {

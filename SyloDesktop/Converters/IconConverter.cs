@@ -12,6 +12,7 @@ public enum Icon
     Mailbox,
     Archive,
     Gear,
+    FolderOpen,
 }
 
 public class IconConverter : IValueConverter

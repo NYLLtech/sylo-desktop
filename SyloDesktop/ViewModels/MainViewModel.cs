@@ -15,17 +15,18 @@ public enum Page
 {
     Inbox,
     Settings,
+    Open,
     Workspace,
 }
 
 public partial class MainViewModel : ViewModelBase
 {
-    public SyloClient sylo;
+    public Sylo sylo;
     public GlobalNavigationItems GlobalNavItems { get; } = new();
 
     public Dictionary<Page, ViewModelBase> Pages;
 
-    public MainViewModel(SyloClient sylo)
+    public MainViewModel(Sylo sylo)
     {
         this.sylo = sylo;
 
@@ -50,6 +51,10 @@ public partial class MainViewModel : ViewModelBase
     {
         if (value is null) return;
 
+        switch (value) {
+            case OpenGlobalNavigationItem: return;
+        }
+
         Page selectedPage = value switch
         {
             InboxGlobalNavigationItem => Page.Inbox,
@@ -67,5 +72,12 @@ public partial class MainViewModel : ViewModelBase
 
             workspaceViewModel.CurrentWorkspace = workspace;
         }
+    }
+
+    async public Task OpenWorkspace(string path)
+    {
+        Workspace workspace = await sylo.OpenWorkspace(path);
+
+        GlobalNavItems.AddWorkspace(workspace);
     }
 }

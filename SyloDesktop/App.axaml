@@ -16,6 +16,7 @@
                 <MergeResourceInclude Source="/Resources/Converters.axaml"/>
                 <MergeResourceInclude Source="/Resources/Controls/GlobalNav/NavItemTheme.axaml"/>
                 <MergeResourceInclude Source="/Resources/Controls/GlobalNav/NavItemContent.axaml"/>
+                <MergeResourceInclude Source="/Resources/Controls/Inbox/Suggestion.axaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

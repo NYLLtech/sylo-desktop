@@ -1,20 +1,18 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-            xmlns:vm="using:SyloDesktop.ViewModels"
-            x:Class="SyloDesktop.Views.InboxPage"
-            x:DataType="vm:InboxViewModel">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SyloDesktop.ViewModels"
+             xmlns:Inbox="using:SyloDesktop.Controls.Inbox"
+             x:Class="SyloDesktop.Views.InboxPage"
+             x:DataType="vm:InboxViewModel">
 
-    <StackPanel
-        Orientation="Vertical"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center">
+    <Grid
+        RowDefinitions="Auto,*"
+        ColumnDefinitions="*"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch">
 
-        <TextBox
-            Text="{Binding Greeting}"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"/>
-    
         <Button
+            Grid.Row="0"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             Command="{Binding PingServerCommand}">
@@ -22,6 +20,14 @@
             Ping Sylo
         </Button>
 
-        <Label Content="{Binding PingResult}"/>
-    </StackPanel>
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Suggestions}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:Suggestion}">
+                        <Inbox:Suggestion FileName="{Binding FileName}" WorkspaceName="{Binding Workspace.Name}" Tags="{Binding Tags}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

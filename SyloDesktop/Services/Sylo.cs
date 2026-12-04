@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using SyloDesktop.Models;
 using SyloDesktop.Services.SyloProtocol;
@@ -45,8 +46,9 @@ public class Sylo : IAsyncDisposable
     async public Task<Workspace> OpenWorkspace(string path)
     {
         WorkspaceOpenResult result = await _client.OpenWorkspace(path);
-        
-        Workspace workspace = new() {
+
+        Workspace workspace = new()
+        {
             Id = result.workspaceId,
             Name = result.root,
             Root = result.root,
@@ -56,5 +58,10 @@ public class Sylo : IAsyncDisposable
         _workspaces.Add(workspace);
 
         return workspace;
+    }
+
+    async public Task<ReadOnlyCollection<Workspace>> GetWorkspaces()
+    {
+        return _workspaces.AsReadOnly();
     }
 }

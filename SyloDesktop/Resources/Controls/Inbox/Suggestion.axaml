@@ -1,0 +1,47 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:SyloDesktop.ViewModels"
+    xmlns:local="using:SyloDesktop">
+
+    <ControlTheme
+        x:Key="{x:Type local:Controls.Inbox.Suggestion}"
+        TargetType="local:Controls.Inbox.Suggestion">
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                    CornerRadius="{DynamicResource ControlCornerRadius}"
+                    Margin="16">
+
+                    <StackPanel
+                        Spacing="16"
+                        Orientation="Vertical"
+                        HorizontalAlignment="Stretch">
+
+                        <StackPanel Margin="16" Orientation="Horizontal">
+                            <TextBlock Text="{TemplateBinding FileName}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{TemplateBinding WorkspaceName}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <ListBox Margin="16" ItemsSource="{TemplateBinding Tags}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:SuggestedTag}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}"/>
+                                        <TextBlock Text="{Binding SuggestionSource}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <StackPanel Margin="16">
+                            <Button HorizontalAlignment="Right">Apply Tags</Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

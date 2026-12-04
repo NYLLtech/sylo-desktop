@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -15,6 +16,9 @@ public partial class InboxViewModel : ViewModelBase
     }
 
     [ObservableProperty]
+    public partial ObservableCollection<Suggestion> Suggestions { get; set; } = [];
+
+    [ObservableProperty]
     public partial string Greeting { get; set; } = "Welcome to Avalonia!";
 
     [ObservableProperty]
@@ -26,10 +30,13 @@ public partial class InboxViewModel : ViewModelBase
         string response = await _mainViewModel.sylo.Ping();
         PingResult = $"Server responded: {response}";
 
-        Workspace documents = new() { Id=0, Name="Documents", Root="~/Documents", Status= "Your workspace is in good shape." };
-        Workspace images = new() { Id=1, Name="Images", Root="~/Images", Status= "Some files are waiting to be classified." };
+        var workspaces = await _mainViewModel.sylo.GetWorkspaces();
 
-        _mainViewModel.GlobalNavItems.AddWorkspace(documents);
-        _mainViewModel.GlobalNavItems.AddWorkspace(images);
+        if (workspaces.Count == 0)
+        {
+            return;
+        }
+
+        Suggestions.Add(new Suggestion() { Workspace = workspaces[0], FileName = "Spec.pdf", Tags = [new SuggestedTag() { Name = "PDF", SuggestionSource = TagSuggestionSource.Applied }] });
     }
 }

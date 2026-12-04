@@ -1,8 +1,8 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:vm="using:SyloDesktop.ViewModels"
-    xmlns:local="using:SyloDesktop">
+    xmlns:local="using:SyloDesktop"
+    xmlns:Controls="using:SyloDesktop.Controls">
 
     <ControlTheme
         x:Key="{x:Type local:Controls.Inbox.Suggestion}"
@@ -25,16 +25,7 @@
                             <TextBlock Text="{TemplateBinding WorkspaceName}" VerticalAlignment="Center"/>
                         </StackPanel>
 
-                        <ListBox Margin="16" ItemsSource="{TemplateBinding Tags}">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:SuggestedTag}">
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Name}"/>
-                                        <TextBlock Text="{Binding SuggestionSource}"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                        <Controls:TagInput Margin="16" Tags="{TemplateBinding Tags, Converter={StaticResource TagsConverter}}"/>
 
                         <StackPanel Margin="16">
                             <Button HorizontalAlignment="Right">Apply Tags</Button>

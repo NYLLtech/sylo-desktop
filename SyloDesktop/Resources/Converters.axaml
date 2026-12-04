@@ -4,4 +4,5 @@
     xmlns:converters="using:SyloDesktop.Converters">
     
     <converters:IconConverter x:Key="IconConverter"/>
+    <converters:TagsConverter x:Key="TagsConverter"/>
 </ResourceDictionary>

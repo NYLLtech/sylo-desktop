@@ -1,0 +1,45 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SyloDesktop">
+
+    <ControlTheme
+        x:Key="{x:Type local:Controls.TagInput}"
+        TargetType="local:Controls.TagInput">
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{DynamicResource SystemControlBackgroundChromeBlackMediumBrush}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <ItemsControl
+                            Grid.Column="0"
+                            ItemsSource="{TemplateBinding Tags}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Margin="4">
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type local:Controls.Tag}">
+                                    <Border
+                                        Background="{DynamicResource SystemAccentColor}"
+                                        CornerRadius="{DynamicResource ControlCornerRadius}">
+
+                                        <TextBlock Margin="4" Text="{Binding Name}"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBox
+                            Grid.Column="1"
+                            Text="{TemplateBinding Text}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            MinWidth="40"
+                            HorizontalAlignment="Stretch"/>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

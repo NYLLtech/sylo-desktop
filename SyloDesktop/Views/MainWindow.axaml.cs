@@ -9,6 +9,8 @@ namespace SyloDesktop.Views;
 
 public partial class MainWindow : Window
 {
+    private object? _previouslySelectedItem;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -46,7 +48,11 @@ public partial class MainWindow : Window
     {
         if (GlobalNav.SelectedItem is OpenGlobalNavigationItem)
         {
+            GlobalNav.SelectedItem = _previouslySelectedItem;
+            
             await OpenWorkspace();
         }
+
+        _previouslySelectedItem = GlobalNav.SelectedItem;
     }
 }

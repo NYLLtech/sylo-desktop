@@ -1,12 +1,11 @@
-using System;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using CommunityToolkit.Mvvm.Input;
 
@@ -41,9 +40,9 @@ public partial class TagInput : TemplatedControl
 
     private TextBox? _textBox;
 
-    private static string ToRawTags(string tags)
+    private static string ToRawTag(string tag)
     {
-        return tags.Replace("\\", "\\\\").Replace(",", "\\,");
+        return tag.Replace("\\", "\\\\").Replace(",", "\\,");
     }
 
     private void ParseRawTags()
@@ -86,7 +85,7 @@ public partial class TagInput : TemplatedControl
             stringBuilder.Append(character);
         }
 
-        _textBox.Text = ToRawTags(stringBuilder.ToString());
+        _textBox.Text = ToRawTag(stringBuilder.ToString());
     }
 
     private void ParseTags()
@@ -95,7 +94,7 @@ public partial class TagInput : TemplatedControl
 
         foreach (Tag tag in Tags)
         {
-            stringBuilder.Append($"{ToRawTags(tag.Name)},");
+            stringBuilder.Append($"{ToRawTag(tag.Name)},");
         }
 
         stringBuilder.Append(_textBox.Text);
@@ -112,9 +111,25 @@ public partial class TagInput : TemplatedControl
             case Key.OemComma:
                 keyEventArgs.Handled = true;
 
-                _textBox.Text += ',';
+                _textBox.Text = _textBox.Text.Insert(_textBox.CaretIndex, ",");
 
                 ParseRawTags();
+
+                break;
+
+            case Key.Back:
+                if (_textBox.CaretIndex != 0 || Tags.Count == 0)
+                {
+                    break;
+                }
+
+                keyEventArgs.Handled = true;
+
+                Tag tag = Tags[^1];
+                
+                Tags.RemoveAt(Tags.Count - 1);
+
+                _textBox.Text = $"{ToRawTag(tag.Name)}{_textBox.Text}";
 
                 break;
 
@@ -144,7 +159,11 @@ public partial class TagInput : TemplatedControl
 
         _textBox = e.NameScope.Find<TextBox>("PART_TextBox");
 
-        _textBox?.KeyDown += TextBoxKeyDown;
+        _textBox.AddHandler(
+            KeyDownEvent,
+            TextBoxKeyDown,
+            RoutingStrategies.Tunnel
+        );
 
         PlatformHotkeyConfiguration hotkeys = this.GetPlatformSettings()?.HotkeyConfiguration;
 
